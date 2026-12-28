@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>우리 페이지 모음</title>
+<style>
+:root{--bg:#eef1ee;--card:#fff;--ink:#1d2a26;--mut:#60706a;--line:#d6ddd8;--ac:#1f6b57}
+@media(prefers-color-scheme:dark){:root{--bg:#131a18;--card:#1c2523;--ink:#e6ede9;--mut:#98a8a1;--line:#31403b;--ac:#7fcbb1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:36px 16px 70px}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 20px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;min-height:42px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h2{font-size:18px;margin:28px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.grid a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.grid a:hover{border-color:var(--ac)}
+.pic{height:92px;display:flex;align-items:center;padding:0 18px;font-size:42px;background:var(--c)}
+.txt{padding:14px 18px 18px}
+.txt b{display:block;font-size:17px}
+.txt span{display:block;color:var(--mut);font-size:15px;margin-top:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>우리 페이지 모음</h1>
+<div class="filter" id="filter"></div>
+<div id="list"></div>
+</main>
+<script>
+// To add a page, add one line: [category, icon, title, description, link]
+const PAGES=[
+ ['집','🏢','아파트 투어 노트','투어하면서 쓴 메모를 항목별로 정리하고 비교','../apt/'],
+ ['여행','🎄','파리 · 런던 2026','12월 겨울 여행 일정, 지도, 동선','/winter-trip-2612/'],
+ ['여행','👑','베르사유 오디오 가이드','궁전과 정원을 걸으며 듣는 가이드','/winter-trip-2612/versailles/'],
+ ['여행','🎧','프랑스 왕 이야기','루이 13세부터 루이필리프까지 듣는 이야기','/winter-trip-2612/kings/'],
+ ['생활','🥗','Diet Tracker','식단과 체중 기록','../diet/'],
+ ['공부 · 연구','📚','Reading Collective','Utah Finance 논문 읽기 모임 아카이브','../reading-group/'],
+ ['공부 · 연구','🎓','Peter Y. Won','연구 홈페이지와 CV','/']
+];
+const COLOR={'집':'#cfe3da','여행':'#f0d5c8','생활':'#dfe6bd','공부 · 연구':'#cddcec'};
+const cats=[...new Set(PAGES.map(p=>p[0]))];let sel='전체';
+function draw(){
+ document.getElementById('filter').innerHTML=['전체',...cats].map(c=>`<button aria-pressed="${c===sel}">${c}</button>`).join('');
+ document.getElementById('list').innerHTML=cats.filter(c=>sel==='전체'||c===sel).map(c=>`<section><h2>${c}</h2><div class="grid">${PAGES.filter(p=>p[0]===c).map(p=>`<a href="${p[4]}"><div class="pic" style="--c:${COLOR[c]}" aria-hidden="true">${p[1]}</div><div class="txt"><b>${p[2]}</b><span>${p[3]}</span></div></a>`).join('')}</div></section>`).join('')}
+document.getElementById('filter').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){sel=e.target.textContent;draw()}});
+draw();
+</script>
+</body>
+</html>
