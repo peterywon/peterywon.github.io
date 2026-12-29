@@ -54,6 +54,9 @@ label{display:block;font-size:14px;margin:10px 0 4px}
 <div class="wrap">
   <div class="top"><a href="../board/">← 모음 페이지</a><span id="sync"></span></div>
   <h1>아파트 투어 노트</h1>
+  <div class="box" style="border:2px solid var(--ac)"><b>노트가 새 페이지로 옮겨졌어요</b>
+  <div class="row"><button class="pri" id="exp">1. 이 기기의 메모 복사</button><a href="https://claude.ai/artifact/LzG8Ztx5hdHoCdwP731VGJ">2. 새 페이지 열기</a></div>
+  <p class="small" style="margin:10px 0 0">새 페이지의 “여기에 막 쓰세요” 칸에 붙여 넣고 “항목별로 정리”를 누르면 메모와 의견이 그대로 옮겨져요.</p><textarea id="expt" rows="3" readonly hidden aria-label="복사할 메모" style="margin-top:8px"></textarea></div>
   <div class="tabs" id="tabs"></div>
   <div id="main"></div>
   <details class="box"><summary>동기화와 AI 설정</summary><div id="settings"></div></details>
@@ -222,6 +225,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!editing&&!busy&&!draft&&!$('#op')?.value)sync()});
 render();settings();sync();
+function exportText(){return 'APTNOTES1:'+JSON.stringify(db)}
+$('#exp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(exportText());e.target.textContent='복사했어요'}catch{const t=$('#expt');t.hidden=false;t.value=exportText();t.select();e.target.textContent='아래 글자를 전체 복사하세요'}});
 </script>
 </body>
 </html>
